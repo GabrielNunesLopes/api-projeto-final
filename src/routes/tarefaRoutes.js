@@ -15,3 +15,5 @@ router.patch("/:id", validarId, tarefaController.atualizarParcial);
 router.delete("/:id", validarId, tarefaController.deletar);
 
 module.exports = router;
+
+
