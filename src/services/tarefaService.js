@@ -6,11 +6,9 @@ const { db } = require("../config/db");
 const PRIORIDADES = ["baixa", "media", "alta"];
 const STATUS = ["a_fazer", "fazendo", "feita"];
 
-// As funcoes do service entram aqui.
-
 async function listarTarefas(filtros) {
   const [linhas] = await db.query(
-    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = ____________.id",
+    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id",
   );
   let resultado = linhas;
 
@@ -28,7 +26,8 @@ async function listarTarefas(filtros) {
 
 async function buscarTarefaPorId(id) {
   const [linhas] = await db.query(
-    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id WHERE ________.id = ?",
+    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id WHERE tarefas.id = ?",
+    [id],
   );
   return linhas[0];
 }
@@ -36,7 +35,7 @@ async function buscarTarefaPorId(id) {
 async function criarTarefa(dados) {
   const [resultado] = await db.query(
     "INSERT INTO tarefas (titulo, prioridade, status, categoria_id) VALUES (?, ?, ?, ?)",
-    [dados.titulo, dados.prioridade, dados.status, dados.categoria],
+    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null],
   );
   return await buscarTarefaPorId(resultado.insertId);
 }
@@ -44,7 +43,7 @@ async function criarTarefa(dados) {
 async function atualizarTarefa(id, dados) {
   const [resultado] = await db.query(
     "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ?, categoria_id = ? WHERE id = ?",
-    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id, dados.id],
+    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null, id],
   );
   if (resultado.affectedRows === 0) return null;
   return await buscarTarefaPorId(id);
@@ -56,6 +55,7 @@ async function atualizarParcialTarefa(id, dados) {
   if (dados.titulo !== undefined) tarefa.titulo = dados.titulo;
   if (dados.prioridade !== undefined) tarefa.prioridade = dados.prioridade;
   if (dados.status !== undefined) tarefa.status = dados.status;
+  if (dados.categoria_id !== undefined) tarefa.categoria_id = dados.categoria_id;
   return await atualizarTarefa(id, tarefa);
 }
 
