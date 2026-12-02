@@ -1,7 +1,7 @@
 // SERVICE: a logica de Categoria e o SQL que vai para o banco.
 const { db } = require("../config/db");
 async function listarCategorias() {
-  const [linhas] = await db.query("SELECT * FROM categorais WHERE id = ?");
+  const [linhas] = await db.query("SELECT * FROM categorias");
   return linhas;
 }
 async function buscarCategoriaPorId(id) {
