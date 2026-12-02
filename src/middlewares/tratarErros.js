@@ -4,8 +4,9 @@
 function tratarErros(err, req, res, next) {
   console.log("ERRO:", err.code, err.message);
 
-  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
-    return res.status(400).json({ erro: "JSON mal escrito" });
+  if (err.type === "entity.parse.failed") {
+    res.status(400).json({ erro: "O JSON enviado esta mal escrito" });
+    return;
   }
 
   if (err.code === "ER_NO_REFERENCED_ROW_2") {
