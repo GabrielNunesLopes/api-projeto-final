@@ -25,6 +25,8 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 | GET | /categorias | Lista todas as categorias | 200 |
 | GET | /categorias/:id | Busca uma categoria pelo id | 200 |
 | POST | /categorias | Cadastra uma categoria | 201 |
+| PUT | /categorias/:id | Altera o nome de uma categoria | 200 |
+| PATCH | /categorias/:id | Altera o nome de uma categoria | 200 |
 | DELETE | /categorias/:id | Apaga uma categoria (409 se ela tiver tarefas) | 204 |
 
 ## Diagrama de classes

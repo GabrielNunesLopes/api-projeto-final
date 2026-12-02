@@ -21,6 +21,14 @@ async function criarCategoria(dados) {
   );
   return await buscarCategoriaPorId(resultado.insertId);
 }
+async function atualizarCategoria(id, dados) {
+  const [resultado] = await db.query(
+    "UPDATE categorias SET nome = ? WHERE id = ?",
+    [dados.nome, id],
+  );
+  if (resultado.affectedRows === 0) return null;
+  return await buscarCategoriaPorId(id);
+}
 async function deletarCategoria(id) {
   const [resultado] = await db.query("DELETE FROM categorias WHERE id = ?", [
     id,
@@ -32,5 +40,6 @@ module.exports = {
   listarCategorias,
   buscarCategoriaPorId,
   criarCategoria,
+  atualizarCategoria,
   deletarCategoria,
 };
