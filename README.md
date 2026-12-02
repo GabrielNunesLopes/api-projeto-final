@@ -61,10 +61,10 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 
 ![Quadro no fim do Sprint 2](docs/sprint2-fim.png)
 
-**Placar do `npm run conferir`:** Sprint 1: _(preencher)_ de 14 · Sprint 2: _(preencher)_ de 8 · Bônus: _(preencher)_ de 5
+**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: 8 de 8 · Bônus: 5 de 5
 
 ## Reflexão final
 
-- **O que aprendi:** _(preencher)_
-- **O que foi mais difícil:** _(preencher)_
-- **O que eu faria diferente:** _(preencher)_
+- **O que aprendi:** Como organizar uma API em MVC (rotas, controllers e services), ligar duas tabelas com chave estrangeira e `JOIN`, e traduzir erros do banco em status HTTP certos (400 e 409). Também aprendi a importância de commitar por história.
+- **O que foi mais difícil:** O Sprint 2: fazer a categoria aparecer junto da tarefa (o `JOIN` e o `WHERE tarefas.id`) e proteger a ligação entre as duas tabelas.
+- **O que eu faria diferente:** Seguiria o passo a passo commitando uma história de cada vez, em vez de juntar várias mudanças num commit só, e testaria com o `npm run conferir` a cada história.
